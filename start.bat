@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 
-pixi install
-pixi run jupyter
 
+pixi run jupyter lab
+pixi run myst start
 pause
