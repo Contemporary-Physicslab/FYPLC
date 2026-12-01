@@ -233,13 +233,24 @@ Merge conflict solved?
 ```
 (sec_rebase)=
 ## Rebase
-Merge conflicts can be a pain to deal with. A good way to prevent merge conflict is rebasing your code. This moves the origin of your branch to the last version of your main branch. Below is the command given to rebase from any branch mostly you will use the second command. 
+Merge conflict can be a pain to resolve, however a way to prevent them is Rebasing. Rebasing updates your branch by replaying its commits on top of another branch, such as the latest `main`. By moving your branch's base to the updated branch, rebasing can prevent some merge conflicts. It does not prevent all conflicts: they can still occur if the same parts of a file have changed. Resolve any conflicts before continuing the rebase. Rebasing is often after and or before a pull request to update the branch with the latest changes from `main`.
+
+To rebase onto the latest remote `main`, first fetch the remote updates and then use `origin/main`:
 
 ```
-git rebase <name_of_branch> 
+git fetch origin
+git rebase origin/main
 ```
 
+Below a visual representation is given of the rebase procedure.
+
 ```
-git rebase Origin/main 
+```{figure} figures/gitrebase.png
+:width: 80%
+:label: gitrebase
+
+Rebasing moves the base of the branch to the current main. 
 ```
+````
+
 
