@@ -1,0 +1,33 @@
+name: Sync to GitLab
+
+on:
+  push:
+    tags:
+      - 'synch[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  sync-to-gitlab:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push to GitLab
+        env:
+          GL_TOKEN: ${{ secrets.GL_GH_ACCESS }}
+        run: |
+          git remote add gitlab "https://oauth2:${GL_TOKEN}@gitlab.tudelft.nl/oicm/fyplc.git"
+
+          git push --atomic gitlab \
+            HEAD:refs/heads/main \
+            "${GITHUB_REF}:${GITHUB_REF}"
+
+          echo "Successfully synced ${GITHUB_REF_NAME} to GitLab"
