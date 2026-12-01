@@ -1,3 +1,7 @@
+# Synched naar gitlab op tag synch<number>
+# git tag synch1
+# git push origin synch1
+
 name: Sync to GitLab
 
 on:
