@@ -24,6 +24,9 @@ project:
   copyright: Delft University of Technology, CC BY NC 4.0
   numbering: 
 
+  plugins:
+    - plugins/pyodide-editable.mjs
+
 extends:
   - toc.yml
   - export.yml

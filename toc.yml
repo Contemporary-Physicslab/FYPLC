@@ -24,6 +24,7 @@ project:
         - file: content/python/Notebook 5/NB5_ex_sol.ipynb
         - file: content/python/Notebook 6/NB6_ex_sol.ipynb
 
+    - file: content/onlinetest.md
     - title: Example exams
       children: 
         - file: content/python/Example exam/Example Exam.ipynb
