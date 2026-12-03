@@ -1,3 +1,7 @@
+---
+author: 
+  - Sint
+---
 # Vragen van de week
 
 
