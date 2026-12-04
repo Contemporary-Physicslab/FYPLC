@@ -8,7 +8,7 @@ authors:
 
 > We present here an overview of Git to get an idea what it is and can do. Note that we use commands for the command line to illustrate steps. Later we will describe how this can be done also in VSC.
 
-(sec_concept)=
+(sec_concept)
 ## Analogy
 
 Imagine a project where you make a digital painting. For the assignment, you know that you need the help of someone else as you are terrible in drawing cats. But you are terribly busy, so you want to continue working on the project while your buddy is drawing a cat. Also, you might want to make edits on earlier parts of the drawing. 
@@ -231,3 +231,26 @@ You will not to solve the conflict, decide what to keep, what to discard, or kee
 
 Merge conflict solved?
 ```
+(sec_rebase)=
+## Rebase
+Merge conflict can be a pain to resolve, however a way to prevent them is Rebasing. Rebasing updates your branch by replaying its commits on top of another branch, such as the latest `main`. By moving your branch's base to the updated branch, rebasing can prevent some merge conflicts. It does not prevent all conflicts: they can still occur if the same parts of a file have changed. Resolve any conflicts before continuing the rebase. Rebasing is often after and or before a pull request to update the branch with the latest changes from `main`.
+
+To rebase onto the latest remote `main`, first fetch the remote updates and then use `origin/main`:
+
+```
+git fetch origin
+git rebase origin/main
+```
+
+Below a visual representation is given of the rebase procedure.
+
+```
+```{figure} figures/gitrebase.png
+:width: 80%
+:label: gitrebase
+
+Rebasing moves the base of the branch to the current main. 
+```
+````
+
+
