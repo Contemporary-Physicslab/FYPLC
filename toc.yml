@@ -30,6 +30,7 @@ project:
         - file: content/python/Example exam/Example Exam.ipynb
         - file: content/python/Example exam/Example Exam2.ipynb
         - file: content/python/Example exam/Example Exam3.ipynb
+        - file: content/python/Example exam/Example Exam4.ipynb
 
     
     - title: Pixi
